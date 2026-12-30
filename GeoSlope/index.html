@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geo Slope · Slope monitoring</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--lime:#c0fa69;--line:#ffffff26;--dim:#b7c5c8;--glass:#101e22ce}
+body{margin:0;background:#071113;color:white;font:15px Arial,sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#041014b8,transparent 80%),linear-gradient(#00101850,transparent 35%,#03101422 55%,#020d10db),url(ridge.png) 65% center/cover}
+body.inside:before{opacity:.22}
+.wrap{width:89%;max-width:1480px;margin:auto}
+header,.row,nav,.brand,.actions,.chip,.title,.metric,.heading,.tabs{display:flex;align-items:center;gap:14px}
+header,.row,.title,.heading{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line)}
+a,button,select,input{font:inherit;color:inherit;text-decoration:none}button,select,input{background:#101f23;border:1px solid var(--line);padding:12px 16px;border-radius:10px}button,select,a{cursor:pointer}button:hover,select:hover,.secondary:hover,.sensor:hover{border-color:#ffffff99;background-color:#ffffff12}option{background:#102025}
+svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand{font-size:24px;letter-spacing:-1.1px;font-weight:700;gap:9px}.brand svg{width:43px;height:42px;color:var(--lime)}
+nav{gap:36px;height:100%;font-size:14px}nav a{height:100%;display:grid;align-items:center;color:#dae1e1;position:relative}nav a.on,nav a:hover{color:var(--lime)}nav a.on:after{content:'';position:absolute;bottom:-1px;background:var(--lime);width:100%;height:2px}
+.chip{border-radius:40px;font-size:13px;padding:10px 15px;background:#0a161984;gap:10px}.dot,.chip:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px #bdff6588}.chip svg{width:14px;height:14px}
+#home{min-height:calc(100svh - 88px);display:flex;flex-direction:column;padding-bottom:5vh}
+.hero{flex:1;position:relative;display:flex;align-items:center;padding:75px 0}
+.eyebrow,.meta{font:600 11px/1.5 monospace;letter-spacing:1.65px;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:'';width:34px;height:2px;background:currentColor}
+h1{font-size:clamp(76px,8.65vw,150px);letter-spacing:-.075em;line-height:1;margin:22px 0;font-weight:600}em{font-style:normal;color:var(--lime)}
+p{color:#d4dee0;line-height:1.6;margin:10px 0 22px}.hero p{font-size:clamp(17px,1.36vw,22px);max-width:26em;text-wrap:pretty;margin:0 0 34px}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:14px;font-weight:600;border-radius:12px;height:54px;padding:0 23px}
+.primary,.primary:hover{background:var(--lime);color:#101a12;border:0}.primary:hover{filter:brightness(1.1)}.secondary{border:1px solid #ffffff55;background:#0a131640;backdrop-filter:blur(10px);gap:10px}
+#beacon{position:absolute;left:76%;top:44%;border:1px solid #c0fa69aa;background:#bbff601c;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;padding:0;box-shadow:0 0 0 14px #bfff681a}
+#beacon:before{content:'';width:14px;height:14px;background:var(--lime);border:2px solid white;box-shadow:0 0 0 8px #bcff6644,0 0 22px var(--lime);border-radius:50%}
+#beacon span{position:absolute;bottom:calc(100% + 30px);white-space:nowrap;background:#071618cc;border:1px solid #ffffff50;border-radius:8px;padding:9px 12px;font:12px monospace;display:flex;gap:9px;align-items:center}
+#beacon span:after{content:'';height:49px;width:1px;position:absolute;top:100%;left:50%;background:var(--lime)}
+.panel,.strip,dialog{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(20px);border-radius:20px;padding:25px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);padding:28px 0;background:linear-gradient(120deg,#213237aa,#0e191dc9);border-color:#ffffff38}
+.sensor{background:none;border:1px solid transparent;position:relative;text-align:left;padding:6px 10%;min-width:0}.sensor+.sensor:before{content:'';position:absolute;height:90%;width:1px;left:-1px;top:5%;background:var(--line)}
+.metric{gap:10px;color:#e2e8ea;font-size:15px}.metric svg{color:var(--c);width:23px;height:23px}
+.value{font-size:clamp(28px,2.65vw,48px);letter-spacing:-.05em;margin-top:15px;display:flex;gap:5px;align-items:baseline;font-variant-numeric:tabular-nums}.unit{color:var(--dim);font-size:16px;letter-spacing:0}
+.spark{position:absolute;bottom:7px;right:10%;width:33%;height:39px;color:var(--c)}
+.meta{color:#c3cecd;font-weight:400;letter-spacing:1px}.below{margin-bottom:15px}.meta svg{width:16px;height:16px}
+[hidden]{display:none!important}
+h2{font-size:clamp(32px,3vw,50px);letter-spacing:-.05em;margin:10px 0}h3{font-size:20px;margin:0;letter-spacing:-.5px}
+.heading{margin:36px 0 25px}.tabs,.heading,.actions,.title{flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:18px;margin:18px 0 40px}.panel{min-width:0;background:#101e22ed}
+small,.muted,label{color:var(--dim);font-size:13px;line-height:1.6}.data{border-top:1px solid var(--line);padding:15px 0;flex-wrap:wrap}.data:last-child{padding-bottom:0}
+.tabs{margin:18px 0 10px;gap:7px}button.active{background:#c0fa6920;color:var(--lime);border-color:#c0fa6980}.tabs button,select{font-size:13px;padding:9px 12px}
+canvas{width:100%;height:240px;display:block}#plot{position:relative}#tip{position:absolute;background:#030c0f;padding:8px;border-radius:6px;pointer-events:none;font:12px monospace}
+dialog{background:#102024;width:min(490px,94%);color:white}dialog::backdrop{background:#0009;backdrop-filter:blur(5px)}
+input{width:100%;margin-bottom:10px}video,img{display:block;width:100%;max-height:400px;object-fit:contain;background:#060d0f;border-radius:12px;margin:12px 0}.warn{color:#ffb37e}#health{margin:17px 0}.close{padding:6px 12px;font-size:20px}
+@media(max-width:1050px){.wrap{width:92%}.sensor{padding:5px 7%}.spark{right:6%;width:27%}.grid{grid-template-columns:1.4fr 1fr}.metric{font-size:14px}nav{gap:20px}.panel{padding:18px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr;row-gap:24px;padding:18px 0}.sensor:nth-child(3):before{display:none}.hero{padding:65px 0}.hero p{max-width:65%}.spark{width:32%}.chip{font-size:12px;padding:9px}.brand{font-size:20px}.brand svg{width:34px}}
+@media(max-width:680px){header{height:105px;flex-wrap:wrap;gap:0;padding-top:7px}nav{order:3;width:100%;height:46px;justify-content:space-around}.wrap{width:91%}#home{min-height:calc(100svh - 105px);padding-bottom:22px}body:before{background-position:76% center}.hero{padding:115px 0 42px;align-items:end}.hero p{max-width:100%;font-size:16px;margin-bottom:23px;text-shadow:0 1px 5px black}h1{font-size:16vw;margin:16px 0}.eyebrow,.meta{font-size:10px;letter-spacing:1px}#beacon{top:65px;left:79%;width:36px;height:36px}#beacon span{bottom:calc(100% + 12px);font-size:10px;padding:5px 7px}#beacon span:after{height:20px}.actions{gap:8px}.primary,.secondary{padding:0 12px;gap:7px;height:47px;font-size:13px}.metric{font-size:13px;gap:6px}.metric svg{width:18px}.value{font-size:24px;margin-top:8px}.unit{font-size:12px}.spark{width:24%;height:26px}.below .meta:last-child{letter-spacing:0}.heading{margin:22px 0 16px}.data{font-size:14px}.tabs button{padding:9px}.strip{row-gap:14px}.secondary svg{display:none}}
+@media(max-width:370px){.spark{display:none}.below .meta:last-child{display:none}.primary,.secondary{font-size:12px;padding:0 9px}}
+</style>
+<div class="wrap">
+<header><a class="brand" href="#home"><svg viewBox="0 0 48 40" stroke-width="3.5"><path d="M2 32 19 4 25 14 30 7 46 32H36L30 21 23 32H12L20 19"/></svg>Geo Slope</a>
+<nav><a href="#home">Overview</a><a href="#dashboard">Dashboard</a><a href="#alerts">Alerts</a></nav>
+<button class="chip" id="mode"><span>Simulation mode</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button></header>
+<main id="home"><div class="hero"><div><div class="eyebrow">Landslide monitoring system</div>
+<h1>Geo Slope<em>.</em></h1><p>Monitor soil moisture, rainfall, tilt and vibration in real time to spot early signs of slope movement.</p>
+<div class="actions"><a class="primary" href="#dashboard">Open dashboard <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button class="secondary" id="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>How it works</button></div></div>
+<a id="beacon" href="#dashboard"><span><i class="dot"></i>Node GS-01</span></a></div>
+<div class="row below"><div class="meta"><i class="dot"></i><span id="status"></span></div><div class="meta" id="stamp"></div></div><div id="homeCards"></div></main>
+<main id="dashboard" hidden><div class="heading"><div><div class="eyebrow">Node GS-01</div><h2>Monitoring dashboard</h2><small id="summary"></small></div><div class="actions"><button id="scenario">Simulate rainfall</button><button id="export">Export CSV ↓</button></div></div>
+<div id="dashCards"></div><div class="grid"><section class="panel"><div class="title"><h3>Sensor history</h3><select id="range" aria-label="Time range"><option value="1">Last minute</option><option value="15" selected>Last 15 min</option><option value="60">Last hour</option><option value="1440">Last 24 hours</option></select></div><div class="tabs" id="sensors"></div><div id="plot"><canvas></canvas><div id="tip" hidden></div></div><small id="limits"></small></section>
+<section class="panel"><h3>Device health</h3><div id="health"></div><div id="details"></div></section>
+<section class="panel"><div class="title"><h3>Mobile camera</h3><button id="stop" hidden>Stop feed</button></div><p id="message">Use this device’s camera or a phone streaming MJPEG on the same network.</p><video muted autoplay playsinline hidden></video><img hidden alt="Phone camera feed"><form id="feed"><input type="url" placeholder="http://192.168.1.5:8080/video" aria-label="Phone MJPEG URL" required><div class="actions"><button>Connect stream</button><button type="button" id="local">Use device camera</button></div></form></section>
+<section class="panel"><div class="title"><h3>Recent alerts</h3><a href="#alerts"><em>View all →</em></a></div><div id="recent"></div></section></div></main>
+<main id="alerts" hidden><div class="heading"><div><h2>Alert history</h2><small id="source"></small></div><select id="filter" aria-label="Filter alerts"><option>All events</option><option>Threshold</option><option>Connection</option><option>Recovery</option></select></div><section class="panel" id="events"></section></main>
+</div>
+<dialog id="info"><div class="title"><h3>How Geo Slope works</h3><button class="close" aria-label="Close">×</button></div>
+<p><em>01 · Sense</em><br>GS-01 measures soil moisture, rain rate, tilt and vibration. The mountain marker illustrates the station.</p>
+<p><em>02 · Receive</em><br>A LoRa gateway forwards readings to this browser over USB or a local server. Simulation generates sample packets every three seconds.</p>
+<p><em>03 · Review</em><br>Select a reading for its history. Try simulating rainfall to see a threshold alert and recovery.</p><small>Prototype thresholds are illustrative. Do not use this demo to determine slope safety or issue evacuation warnings.</small></dialog>
+<dialog id="settings"><div class="title"><h3>Data source</h3><button class="close" aria-label="Close">×</button></div><div class="tabs"><button id="sim">Simulation</button><button id="hw">Hardware</button></div><p id="explain"></p><div id="connections"><div class="actions"><button id="usb">Connect USB</button><button id="disconnect">Disconnect USB</button></div><p id="usbnote"></p><small>USB uses newline-delimited JSON at 115200 baud. For network input, start server.py and open the local site. See README for the packet format.</small></div></dialog>
+<script src="app.js"></script>
+</html>
